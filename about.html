@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKINN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<style>
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--mg-charcoal);
+    background:var(--mg-cream);
+  }
+  h1,h2,h3,.display-serif{
+    font-family:'Fraunces',serif;
+  }
+  a{text-decoration:none;}
+  img, svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  .navbar,
+  .container,
+  .container-fluid {
+    width: 100%;
+    max-width: 100%;
+  }
+  .navbar-collapse {
+    transition: height .2s ease;
+  }
+
+  /* ---------- Navbar ---------- */
+  .mg-navbar a{
+    background:var(--mg-white);
+    border-bottom:1px solid var(--mg-line);
+    background-color: #fdfbfe;
+    color: rgb(7, 7, 7);
+    text-transform: uppercase;
+    text-decoration: underline;
+  }
+  .mg-navbar a:hover{
+    text-decoration: overline;
+  }
+  .mg-logo{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:1.35rem;
+    color:var(--mg-charcoal);
+    letter-spacing:.3px;
+  }
+  .mg-logo span{color:var(--mg-amber);}
+  .mg-navbar .nav-link{
+    color:var(--mg-charcoal-70);
+    font-weight:500;
+    font-size:.95rem;
+    margin:0 .5rem;
+  }
+  .mg-navbar .nav-link.active,
+  .mg-navbar .nav-link:hover{color:var(--mg-amber);}
+
+  /* ===== FOOTER STYLES ===== */
+  .site-footer {
+    background-color: #1a1a1a;
+    color: #cfcfcf;
+    padding-top: 3rem;
+  }
+  .site-footer h6 {
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: .5px;
+    margin-bottom: 1.1rem;
+    text-transform: uppercase;
+    font-size: .85rem;
+  }
+  .site-footer a {
+    color: #b5b5b5;
+    text-decoration: none;
+    transition: color .2s ease, padding-left .2s ease;
+  }
+  .site-footer a:hover {
+    color: #ffffff;
+    padding-left: 3px;
+  }
+  .site-footer ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+  .site-footer ul li {
+    margin-bottom: .6rem;
+    font-size: .92rem;
+  }
+  .site-footer .footer-brand {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: .9rem;
+    display: inline-block;
+  }
+  .site-footer .footer-about p {
+    font-size: .9rem;
+    line-height: 1.6;
+    color: #a8a8a8;
+  }
+  .site-footer .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #2b2b2b;
+    color: #cfcfcf;
+    margin-right: 8px;
+    font-size: .95rem;
+  }
+  .site-footer .social-icons a:hover {
+    background: #0d6efd;
+    color: #fff;
+    padding-left: 0;
+  }
+  .site-footer .contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+    color: #b5b5b5;
+  }
+  .site-footer .contact-list i {
+    margin-top: .2rem;
+    color: #8a8a8a;
+  }
+  .site-footer .newsletter-form input {
+    background: #2b2b2b;
+    border: 1px solid #3a3a3a;
+    color: #fff;
+  }
+  .site-footer .newsletter-form input::placeholder {
+    color: #8a8a8a;
+  }
+  .site-footer .newsletter-form input:focus {
+    background: #2b2b2b;
+    border-color: #0d6efd;
+    color: #fff;
+    box-shadow: none;
+  }
+  .footer-bottom {
+    border-top: 1px solid #2e2e2e;
+    margin-top: 2.5rem;
+    padding: 1.1rem 0;
+    font-size: .85rem;
+    color: #8a8a8a;
+  }
+  .footer-bottom a {
+    color: #8a8a8a;
+  }
+  .footer-bottom a:hover {
+    color: #fff;
+    padding-left: 0;
+  }
+
+
+
+</style>
+</head>
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg mg-navbar sticky-top py-3">
+  <div class="container">
+     <a class="navbar-brand" href="index.html">
+      <img src="img1.jpg" alt="Bootstrap" width="50" height="50">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="men.html">men</a></li>
+        <li class="nav-item"><a class="nav-link" href="women.html">women</a></li>
+        <li class="nav-item"><a class="nav-link" href="coll.html">collections</a></li>
+        <li class="nav-item"><a class="nav-link" href="gift.html">gifting</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+ 
+ 
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4">
+        <h1 class="display-5">SKINN PERFUME CENTER </h1>
+        <p class="lead text-muted">SKINN is Recognised as one of the best Perfume Brands in Bangalore and Perfume products and Advanced Technology used making Perfume in bottle Without Handmade and a strong offline presence in Store.</p>
+        <h5>About Oue Center</h5>
+        <p>We are a full-service of All Perfume Products and supplier offering a wide range of products and supplies for homes and commercial Stores.</p>
+        <h5>Our mission</h5>
+        <p>To make beautiful Smell, Add Extra Attraction to your Body by offering great Products, transparent pricing and friendly service — online and in-store.</p>
+        <h5>Our Vission</h5>
+        <h6>THE SCENTED WORLD OF SKINN</h6>
+        <p>Perfumery is a rare art and it's time to meet an artist extraordinaire. Presenting #NotesFromAPerfumer, featuring principal perfumer Ilias Ermenidis, the creative genius behind SKINN Noura perfumes, in conversation with yours truly Mira Kapoor.</p>
+        <a href="coll.html" class="btn btn-outline-primary mt-3">Browse Products</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="row">
+        <div class="col-md-1"></div>
+        <div class="col-md-10">
+        <img src="img 11(7).jpg" alt="Tiles showroom" class="img-fluid rounded shadow-sm">
+        </div>
+        <div class="col-md-1"></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row text-center">
+      <div class="col-md-3 mb-4">
+        <h2 class="display-6">8+</h2>
+        <p class="text-muted">Years Of Experience</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h2 class="display-6">20+</h2>
+        <p class="text-muted">Offline Stores</p>
+      </div>
+           <div class="col-md-3 mb-4">
+        <h2 class="display-6">5+</h2>
+        <p class="text-muted">City</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h2 class="display-6">1200+</h2>
+        <p class="text-muted">Sold Record in Year </p>
+      </div>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <h3>Our Values</h3>
+        <ul>
+          <li>Quality first — durable and stylish materials</li>
+          <li>Customer focus — helpful advice and after-sales support</li>
+          <li>Transparency — clear pricing and delivery timelines</li>
+        </ul>
+      </div>
+      <div class="col-md-6 mb-4">
+        <h3>Showrooms & Service</h3>
+        <p>Visit any of our stores for samples and expert guidance. We also provide measurement, delivery and installation support through our partner network.</p>
+        <p class="mb-0">Opening hours: 8:00 AM – 9:00 PM Daily</p>
+      </div>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row mt-4">
+      <div class="col-md-8">
+        <h4>Want to order or visit a showroom?</h4>
+        <p class="text-muted">Use our online order form and our team will get in touch to confirm availability, pricing and delivery.</p>
+      </div>
+      <div class="col-md-4 text-md-end align-self-center">
+        <a href="order.html" class="btn btn-primary btn-lg">Place an Order</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Column 1: Brand / About -->
+      <div class="col-6 col-md-4 col-lg-2 footer-about">
+        <a href="index.html" class="footer-brand"><img src="img1.jpg" alt="images" class="img-fluid"></a>
+        <p>Short line about the business — what you do and why customers should trust us.</p>
+        <div class="social-icons mt-3">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i>f</a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i>ig</a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i>tw</a>
+        </div>
+      </div>
+
+      <!-- Column 2: Company -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="">Art Work</a></li>
+          <li><a href="">Our Team</a></li>
+          <li><a href="">Careers</a></li>
+          <li><a href="">Best Seller</a></li>
+          <li><a href="">Site Map</a></li>
+          <li><a href="">Blog</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Quick Links -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6>Quick Links</h6>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="men.html">Men</a></li>
+          <li><a href="women.html">Women</a></li>
+          <li><a href="coll.html">Collections</a></li>
+          <li><a href="gift.html">Gifting</a></li>
+          <li><a href="about.html">About us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Support -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6>Support</h6>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 5: Contact -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6>Contact</h6>
+        <ul class="contact-list">
+          <li><i class="bi bi-geo-alt"></i><span>silk board,5 Street, Bengaluru, KA 560001</span></li>
+          <li><i class="bi bi-telephone"></i><span>+91 9345253661</span></li>
+          <li><i class="bi bi-envelope"></i><span>jd@gmail.com</span></li>
+        </ul>
+      </div>
+
+      <!-- Column 6: Newsletter -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6>Newsletter</h6>
+        <p class="small text-secondary mb-3">Get updates & offers in your inbox.</p>
+        <form class="newsletter-form">
+          <div class="input-group input-group-sm">
+            <input type="email" class="form-control" placeholder="Your email" required>
+            <button class="btn btn-primary" type="submit">Go</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center text-center">
+      <div>&copy; <span id="year"></span> SKINN Company Limited. All Rights Reserved | Terms & Conditions | Privacy Notice.</div>
+
+    </div>
+  </div>
+</footer>
+<!-- ============== END COMMON FOOTER ============== -->
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
